@@ -23,3 +23,22 @@ $('#print').onclick=()=>window.print();$('#source-btn').onclick=()=>$('#sources'
 window.addEventListener('hashchange',route);document.querySelectorAll('a[href="#main"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}));route();
 
 $('#chapters').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();route();}});
+
+// Keep the user's reading colors independent from progress and bookmarks.
+const paletteColors={sage:'#6b8f80',blue:'#668db4',rose:'#bd7e8d',lavender:'#8a80b6'};
+const paletteSelect=$('#palette-preset'),paletteColor=$('#palette-color');
+const paletteStorageKey='hdream-question-palette-v1';
+function applyPalette(name,color,save=true){
+  if(!Object.hasOwn(paletteColors,name)&&name!=='custom')name='sage';
+  const chosen=name==='custom'&&/^#[0-9a-f]{6}$/i.test(color||'')?color:(paletteColors[name]||paletteColors.sage);
+  if(name==='custom'&&!/^#[0-9a-f]{6}$/i.test(color||''))name='sage';
+  function tint(amount){const rgb=[1,3,5].map(i=>parseInt(chosen.slice(i,i+2),16));return '#'+rgb.map(c=>Math.round(c+(255-c)*amount).toString(16).padStart(2,'0')).join('');}
+  const style=document.documentElement.style;
+  style.setProperty('--question-a',tint(.87));style.setProperty('--question-b',tint(.93));
+  style.setProperty('--question-border',tint(.54));style.setProperty('--question-detail',tint(.96));
+  paletteSelect.value=name;paletteColor.value=chosen;
+  if(save){try{localStorage.setItem(paletteStorageKey,JSON.stringify({name,color:chosen}));}catch{toast('配色已应用，但浏览器未允许保存。');}}
+}
+try{const p=JSON.parse(localStorage.getItem(paletteStorageKey)||'null');applyPalette(p?.name||'sage',p?.color,false);}catch{applyPalette('sage',null,false);}
+paletteSelect.addEventListener('change',()=>applyPalette(paletteSelect.value,paletteColor.value));
+paletteColor.addEventListener('input',()=>applyPalette('custom',paletteColor.value));
