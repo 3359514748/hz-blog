@@ -29,3 +29,28 @@
 @media(max-width:760px){.palette-menu summary{font-size:12px;padding:4px 8px}.top-actions{gap:9px}.palette-panel{right:-60px}}
 @media(max-width:450px){.breadcrumb{display:none}.topbar{justify-content:flex-end}.top-actions button{font-size:11px}}
 @media print{.question,.question:nth-child(even){background:white!important;border:1px solid #aaa!important;box-shadow:none}.knowledge{background:#fafafa!important}}
+
+/* Page colors adapt independently so light question cards stay readable. */
+:root{--page-bg:#f6f5f0;--page-panel:#eeeee9;--page-ink:#233a36;--page-muted:#53665d;--page-line:#c8cdc6}
+body{background:var(--page-bg)}
+.topbar,.sidebar{background:var(--page-panel);border-color:var(--page-line);color:var(--page-ink)}
+.brand,.sidebar .chapter-link:not(.active){color:var(--page-ink)}
+.brand-sub,.side-caption,.progress-label,.side-bottom p,.breadcrumb{color:var(--page-muted)}
+.chapter-link:hover{background:var(--page-line)}
+.chapter-link.active{background:var(--page-ink);color:var(--page-panel)}
+.progress-track{background:var(--page-line)}#progress{background:var(--page-ink)}
+.source-btn{border-color:var(--page-line);color:var(--page-ink)}
+.top-actions>button{color:var(--page-ink)}
+.top-actions>button.active{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.intro,.outline-title,.reading-tip{border-color:var(--page-line)}
+.intro h1,.intro-stats strong,#chapter-heading h2{color:var(--page-ink)}
+.intro h1 span,.intro-copy,.intro-stats span,.chapter-description,.chapter-notice,.chapter-notice>span,.reading-tools,.outline-title,.reading-tip,.reading-tip>span,.reading-tip>div,.page-footer,#question-nav a,#question-nav a span{color:var(--page-muted)}
+.intro .eyebrow,.chapter-kicker,.chapter-kicker span:last-child{color:var(--page-muted)}
+.chapter-kicker div{background:var(--page-line)}
+.tags span{background:var(--page-panel);color:var(--page-ink)}
+.palette-panel{width:270px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 100px);overflow-y:auto;color:#233a36}
+.palette-panel label{color:#233a36;font-size:14px}
+.palette-panel select{font-size:14px}
+.palette-group h2{color:#233a36;font-size:16px;font-weight:650;letter-spacing:0;margin:0 0 12px}
+.palette-group+.palette-group{margin-top:18px;padding-top:16px;border-top:1px solid #d6dfd9}
+@media print{body{background:white!important}.intro h1,.intro h1 span,.intro .eyebrow,.intro-stats strong,.chapter-heading h2,.chapter-description,.chapter-notice,.chapter-notice>span,.chapter-kicker,.chapter-kicker span:last-child{color:#233a36!important}.tags span{background:#eee!important;color:#233a36!important}}

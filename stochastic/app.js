@@ -42,3 +42,30 @@ function applyPalette(name,color,save=true){
 try{const p=JSON.parse(localStorage.getItem(paletteStorageKey)||'null');applyPalette(p?.name||'sage',p?.color,false);}catch{applyPalette('sage',null,false);}
 paletteSelect.addEventListener('change',()=>applyPalette(paletteSelect.value,paletteColor.value));
 paletteColor.addEventListener('input',()=>applyPalette('custom',paletteColor.value));
+
+// Page backgrounds are independent of question colors and study progress.
+const pageBackgrounds={paper:'#f6f5f0',blue:'#edf3fa',green:'#edf4ef',gray:'#f0f2f4',night:'#17232d'};
+const backgroundSelect=$('#background-preset'),backgroundColor=$('#background-color');
+const backgroundStorageKey='hdream-page-background-v1';
+function applyPageBackground(name,color,save=true){
+  if(!Object.hasOwn(pageBackgrounds,name)&&name!=='custom')name='paper';
+  if(name==='custom'&&!/^#[0-9a-f]{6}$/i.test(color||''))name='paper';
+  const bg=name==='custom'?color:pageBackgrounds[name];
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  const mix=(a,b,t)=>'#'+rgb(a).map((c,i)=>Math.round(c+(rgb(b)[i]-c)*t).toString(16).padStart(2,'0')).join('');
+  const luminance=hex=>rgb(hex).map(c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0);
+  const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  let ink=contrast(bg,'#233a36')>=contrast(bg,'#f5f7f6')?'#233a36':'#f5f7f6';
+  if(contrast(bg,ink)<4.5)ink=contrast(bg,'#000000')>=contrast(bg,'#ffffff')?'#000000':'#ffffff';
+  let panel=mix(bg,ink,.04);
+  if(contrast(panel,ink)<4.5)panel=bg;
+  const candidate=ink==='#233a36'?'#53665d':'#c0cdc8';
+  const muted=Math.min(contrast(candidate,bg),contrast(candidate,panel))>=4.5?candidate:ink;
+  const values={'--page-bg':bg,'--page-panel':panel,'--page-ink':ink,'--page-muted':muted,'--page-line':mix(bg,ink,.22)};
+  for(const [key,value] of Object.entries(values))document.documentElement.style.setProperty(key,value);
+  backgroundSelect.value=name;backgroundColor.value=bg;
+  if(save){try{localStorage.setItem(backgroundStorageKey,JSON.stringify({name,color:bg}));}catch{toast('背景已应用，但浏览器未允许保存。');}}
+}
+try{const p=JSON.parse(localStorage.getItem(backgroundStorageKey)||'null');applyPageBackground(p?.name||'paper',p?.color,false);}catch{applyPageBackground('paper',null,false);}
+backgroundSelect.addEventListener('change',()=>applyPageBackground(backgroundSelect.value,backgroundColor.value));
+backgroundColor.addEventListener('input',()=>applyPageBackground('custom',backgroundColor.value));
