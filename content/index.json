@@ -74,6 +74,23 @@
     "status": "课程资料"
   },
   {
+    "id": "optimization",
+    "section": "knowledge",
+    "title": "最优化",
+    "summary": "期末复习：等价转化与六类考试题型，包含建模、算法、KKT 与对偶。",
+    "date": "2026-12-06",
+    "tags": [
+      "最优化",
+      "课程",
+      "期末复习"
+    ],
+    "file": "content/posts/optimization.md",
+    "sample": false,
+    "featured": false,
+    "published": true,
+    "status": "复习资料"
+  },
+  {
     "id": "note-input",
     "section": "knowledge",
     "title": "输入 → 整理 → 输出",
