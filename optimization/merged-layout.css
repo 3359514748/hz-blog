@@ -1,0 +1,14 @@
+/* Adapt the merged lecture layout to the shared course toolbar and drawer. */
+html{scroll-behavior:auto;scroll-padding-top:76px}
+body[data-course=optimization] .layout>aside{top:80px;max-height:calc(100dvh - 104px)}
+body[data-course=optimization] .crosslinks{background:var(--rt-block);color:var(--rt-block-ink)}
+body[data-course=optimization] .crosslinks a{background:var(--rt-surface);color:var(--rt-surface-ink);border-color:var(--rt-line)}
+body[data-course=optimization] main pre{background:var(--rt-block);color:var(--rt-block-ink);border-color:var(--rt-line)}
+body[data-course=optimization] #rt-comments{padding:0;max-height:none;margin:0;border-radius:0;overflow:visible;align-self:auto}
+body[data-course=optimization] #rt-comments summary{margin:0;font-size:11px}
+body[data-course=optimization] #rt-comments .rt-help{flex-shrink:0}
+body[data-course=optimization] .course-material-note{margin-top:48px;border-top:1px solid var(--rt-line);font-size:13px;scroll-margin-top:80px}
+body[data-course=optimization] .course-material-note h2{font-size:18px;margin-top:22px}
+@media(max-width:1450px){body[data-course=optimization].rt-comments-open .layout{display:block}body[data-course=optimization].rt-comments-open .layout>aside{position:static;max-height:240px;margin-bottom:18px}}
+@media(max-width:1000px){body[data-course=optimization] .layout>aside{position:static;max-height:290px}body[data-course=optimization] .layout>main{margin:0}}
+@media print{body[data-course=optimization] .layout>aside{display:none}body[data-course=optimization] .layout>main{border:0;margin:0;padding:0}}
